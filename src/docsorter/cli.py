@@ -104,10 +104,11 @@ def scan(
 def interactive(
     folder: Path = typer.Argument(..., help="Carpeta a analizar"),
     api_key: str = typer.Option(None, "--api-key", "-k", envvar="ANTHROPIC_API_KEY"),
+    trash: bool = typer.Option(False, "--trash", help="Mover duplicados a la papelera"),
 ):
     """Modo interactivo: decide qué hacer con cada grupo de duplicados."""
     from .core.interactive import InteractiveMode
-    InteractiveMode(folder, api_key).run()
+    InteractiveMode(folder, api_key, trash=trash).run()
 
 
 if __name__ == "__main__":

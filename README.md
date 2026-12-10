@@ -33,6 +33,8 @@ docsorter scan ~/Documents --output ./organized --move --live
 
 # Review duplicate groups one by one (can delete files, always asks first)
 docsorter interactive ~/Documents
+# Use the OS recycle bin for confirmed duplicate removals
+docsorter interactive ~/Documents --trash
 ```
 
 Open `docsorter_output/docsorter_report.html` in your browser.
@@ -111,5 +113,5 @@ docsorter interactive /ruta                            # revisa duplicados uno p
 
 - Por defecto es **dry-run**: no escribe nada hasta que uses `--live`.
 - `--move` **copia** los archivos; tus originales no se tocan.
-- El modo interactivo puede **eliminar** duplicados, siempre con confirmación: haz backup antes.
+- El modo interactivo puede **eliminar** duplicados, siempre con confirmación: haz backup antes. Usa `docsorter interactive /ruta --trash` para moverlos a la papelera del sistema. Si la papelera no está disponible, el archivo no se elimina de forma permanente.
 - Para usar Claude: `pip install "docsorter[ai]"` y define `ANTHROPIC_API_KEY`. Se envían los primeros ~2.000 caracteres de cada documento a la API; sin clave, nada sale de tu equipo.
