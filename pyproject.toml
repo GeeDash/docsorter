@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docsorter"
+version = "1.0.0"
+description = "Find duplicate files and organize documents, books and images by author and topic (optional Claude API classification)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "GeeDash" }]
+keywords = ["duplicates", "file-organizer", "pdf", "epub", "cli", "perceptual-hash", "document-management"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+  "Topic :: System :: Filesystems",
+]
+dependencies = [
+  "pymupdf>=1.24.0",
+  "Pillow>=10.0.0",
+  "python-docx>=1.1.0",
+  "ebooklib>=0.18",
+  "imagehash>=4.3.0",
+  "rich>=13.7.0",
+  "typer>=0.12.0",
+]
+
+[project.optional-dependencies]
+ai = ["anthropic>=0.25.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+docsorter = "docsorter.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docsorter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/GeeDash/docsorter"
+Repository = "https://github.com/GeeDash/docsorter"
+Issues = "https://github.com/GeeDash/docsorter/issues"
