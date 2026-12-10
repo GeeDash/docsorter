@@ -15,7 +15,6 @@ Works offline; optionally uses the Claude API for more accurate classification.
 
 ## Install
 
-
 ```bash
 pip install docsorter          # offline mode (local heuristics)
 pip install "docsorter[ai]"    # + Claude API classification
