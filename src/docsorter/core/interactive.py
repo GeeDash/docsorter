@@ -11,6 +11,8 @@ from rich.table import Table
 from rich.panel import Panel
 from rich.prompt import Prompt, Confirm
 
+from send2trash import send2trash
+
 from .scanner import FileScanner
 from .duplicates import DuplicateDetector
 from .classifier import FileClassifier
@@ -19,9 +21,10 @@ console = Console()
 
 
 class InteractiveMode:
-    def __init__(self, folder: Path, api_key: str = None):
+    def __init__(self, folder: Path, api_key: str = None, *, trash: bool = False):
         self.folder = folder
         self.api_key = api_key
+        self.trash = trash
 
     def run(self):
         console.print(Panel.fit(
@@ -46,6 +49,8 @@ class InteractiveMode:
 
         console.print(f"[yellow]Se encontraron {len(groups)} grupos de duplicados[/yellow]\n")
 
+        action_label = "Mover a la papelera" if self.trash else "Eliminar"
+        result_label = "Enviado a la papelera" if self.trash else "Eliminado"
         deleted_count = 0
         freed_mb = 0.0
 
@@ -84,24 +89,30 @@ class InteractiveMode:
                 show_choices=True,
                 show_default=True,
             )
-            console.print("[dim]  d=eliminar duplicados, s=saltar, v=ver contenido, q=salir[/dim]")
+            console.print(f"[dim]  d={action_label.lower()}, s=saltar, v=ver contenido, q=salir[/dim]")
 
             if action == "q":
                 break
             elif action == "d":
-                if Confirm.ask(f"  ¿Eliminar {len(dups)} archivo(s) duplicado(s)?", default=False):
+                if Confirm.ask(f"  ¿{action_label} {len(dups)} archivo(s) duplicado(s)?", default=False):
                     for d in dups:
-                        freed_mb += d.size_mb
                         try:
-                            os.remove(d.path)
+                            if self.trash:
+                                send2trash(str(d.path))
+                            else:
+                                os.remove(d.path)
+                                freed_mb += d.size_mb
                             deleted_count += 1
-                            console.print(f"  [red]✗[/red] Eliminado: {d.filename}")
+                            console.print(f"  [red]✗[/red] {result_label}: {d.filename}")
                         except OSError as e:
-                            console.print(f"  [yellow]Error al eliminar {d.filename}: {e}[/yellow]")
+                            console.print(f"  [yellow]Error al {action_label.lower()} {d.filename}: {e}[/yellow]")
             elif action == "v":
                 for d in dups:
                     console.print(f"  [dim]Ruta completa: {d.path}[/dim]")
 
         console.print(f"\n[bold green]Sesión completada[/bold green]")
-        console.print(f"  Archivos eliminados: [red]{deleted_count}[/red]")
-        console.print(f"  Espacio liberado: [cyan]{freed_mb:.2f} MB[/cyan]\n")
+        if self.trash:
+            console.print(f"  Archivos enviados a la papelera: [red]{deleted_count}[/red]")
+        else:
+            console.print(f"  Archivos eliminados: [red]{deleted_count}[/red]")
+            console.print(f"  Espacio liberado: [cyan]{freed_mb:.2f} MB[/cyan]\n")

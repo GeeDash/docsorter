@@ -133,3 +133,43 @@ def test_cli_version():
     result = runner.invoke(app, ["--version"])
     assert result.exit_code == 0
     assert "1.0.0" in result.output
+
+
+def test_interactive_trash_requires_confirmation(tmp_path, monkeypatch):
+    from docsorter.core import interactive
+
+    for name in ("a.txt", "b.txt"):
+        (tmp_path / name).write_text("duplicate")
+    trashed = []
+    monkeypatch.setattr(interactive, "send2trash", trashed.append)
+    args = ["interactive", str(tmp_path), "--trash"]
+
+    declined = runner.invoke(app, args, input="d\nn\n")
+    assert declined.exit_code == 0, declined.output
+    assert not trashed
+
+    accepted = runner.invoke(app, args, input="d\ny\n")
+    assert accepted.exit_code == 0, accepted.output
+    assert len(trashed) == 1
+    assert Path(trashed[0]) in (tmp_path / "a.txt", tmp_path / "b.txt")
+    assert "Archivos enviados a la papelera" in accepted.output
+    assert "Espacio liberado" not in accepted.output
+    assert len(list(tmp_path.iterdir())) == 2  # mock does not move files
+
+
+def test_interactive_trash_error_does_not_permanently_delete(tmp_path, monkeypatch):
+    from docsorter.core import interactive
+
+    for name in ("a.txt", "b.txt"):
+        (tmp_path / name).write_text("duplicate")
+
+    def unavailable(path):
+        raise OSError("trash unavailable")
+
+    monkeypatch.setattr(interactive, "send2trash", unavailable)
+    result = runner.invoke(app, ["interactive", str(tmp_path), "--trash"], input="d\ny\n")
+
+    assert result.exit_code == 0, result.output
+    assert "trash unavailable" in result.output
+    assert "Archivos enviados a la papelera: 0" in result.output
+    assert len(list(tmp_path.iterdir())) == 2
