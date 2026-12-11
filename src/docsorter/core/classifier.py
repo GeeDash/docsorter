@@ -10,6 +10,8 @@ import os
 import re
 from pathlib import Path
 from typing import Optional
+from xml.etree import ElementTree
+from zipfile import BadZipFile, ZipFile
 
 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskProgressColumn
 
@@ -51,6 +53,36 @@ def extract_text_docx(path: Path, max_chars: int = 3000) -> str:
             prefix += f"[META_TITLE: {title}] "
         return (prefix + text)[:max_chars]
     except Exception:
+        return ""
+
+
+def extract_text_odt(path: Path, max_chars: int = 3000) -> str:
+    text_ns = "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}"
+    paragraphs = []
+    remaining = max_chars
+    if remaining <= 0:
+        return ""
+    try:
+        with ZipFile(path) as document, document.open("content.xml") as content:
+            for _, elem in ElementTree.iterparse(content, events=("end",)):
+                if elem.tag == text_ns + "s":
+                    count = int(elem.get(text_ns + "c", "1"))
+                    elem.text = " " * min(count, remaining)
+                elif elem.tag == text_ns + "tab":
+                    elem.text = "\t"
+                elif elem.tag == text_ns + "line-break":
+                    elem.text = "\n"
+                elif elem.tag in (text_ns + "p", text_ns + "h"):
+                    if paragraphs:
+                        remaining -= 1  # Salto entre párrafos.
+                    paragraph = "".join(elem.itertext())[:remaining]
+                    paragraphs.append(paragraph)
+                    remaining -= len(paragraph)
+                    if remaining <= 0:
+                        break
+                    elem.clear()
+        return "\n".join(paragraphs)
+    except (BadZipFile, OSError, KeyError, ValueError, RuntimeError, ElementTree.ParseError):
         return ""
 
 
@@ -96,6 +128,8 @@ def extract_text(fi: FileInfo, max_chars: int = 3000) -> str:
         return extract_text_pdf(fi.path, max_chars)
     elif ext in (".docx", ".doc"):
         return extract_text_docx(fi.path, max_chars)
+    elif ext == ".odt":
+        return extract_text_odt(fi.path, max_chars)
     elif ext in (".epub",):
         return extract_text_epub(fi.path, max_chars)
     elif ext in (".txt", ".md", ".rtf"):

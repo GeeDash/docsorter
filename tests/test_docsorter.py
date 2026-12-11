@@ -1,10 +1,11 @@
 from pathlib import Path
+from zipfile import ZipFile
 
 from PIL import Image
 from typer.testing import CliRunner
 
 from docsorter.cli import app
-from docsorter.core.classifier import FileClassifier, local_classify
+from docsorter.core.classifier import FileClassifier, extract_text, local_classify
 from docsorter.core.duplicates import DuplicateDetector
 from docsorter.core.organizer import FileOrganizer, sanitize_folder_name
 from docsorter.core.report import ReportGenerator
@@ -57,6 +58,31 @@ def test_perceptual_duplicates_across_formats(tmp_path):
     names = [{f.filename for f in g} for g in groups]
     assert {"foto.png", "foto_grande.png"} in names
     assert all("otra.png" not in n for n in names)
+
+
+def test_odt_text_reaches_local_classifier(tmp_path):
+    content = """<office:document-content
+        xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+        xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0">
+        <office:body><office:text>
+            <text:h>Notas</text:h>
+            <text:p>py<text:span>thon</text:span><text:s text:c="2"/>framework</text:p>
+            <text:p>api<text:tab/>variable<text:line-break/>función</text:p>
+        </office:text></office:body></office:document-content>"""
+    with ZipFile(tmp_path / "notas.odt", "w") as document:
+        document.writestr("mimetype", "application/vnd.oasis.opendocument.text")
+        document.writestr("content.xml", content)
+    fi = FileScanner(tmp_path).scan()[0]
+    expected = "Notas\npython  framework\napi\tvariable\nfunción"
+    assert extract_text(fi) == expected
+    for limit in range(len(expected) + 1):
+        assert extract_text(fi, max_chars=limit) == expected[:limit]
+    assert "Programación" in local_classify(fi)["topics"]
+
+
+def test_malformed_odt_returns_empty_text(tmp_path):
+    (tmp_path / "broken.odt").write_bytes(b"broken")
+    assert extract_text(FileScanner(tmp_path).scan()[0]) == ""
 
 
 def test_local_classifier_author_and_topic(tmp_path):

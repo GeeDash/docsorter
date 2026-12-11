@@ -9,7 +9,7 @@ Works offline; optionally uses the Claude API for more accurate classification.
 
 - **Exact duplicates** by SHA-256, even when file names differ.
 - **Visually similar images** by perceptual hashing (same photo as JPG/PNG, resized, re-saved).
-- **Author and topic detection** from the real content (PDF, DOCX, EPUB, TXT/MD), with local heuristics as an offline fallback.
+- **Author and topic detection** from the real content (PDF, DOCX, ODT, EPUB, TXT/MD), with local heuristics as an offline fallback.
 - **Interactive HTML report** (search + filters) and a full JSON export.
 - **Safe by default**: it only reports. Organizing **copies** files into `Por_Autor/` and `Por_Tema/`; originals are never moved or deleted.
 
@@ -65,7 +65,7 @@ docsorter scan --help
 
 Supported types: documents (`.pdf .docx .doc .txt .md .odt .rtf`), images
 (`.jpg .jpeg .png .webp .gif .bmp .tiff .heic`), books (`.epub .mobi .azw .fb2`).
-Text extraction currently covers PDF, DOCX, EPUB, TXT, MD and RTF; other formats are
+Text extraction currently covers PDF, DOCX, ODT, EPUB, TXT, MD and RTF; other formats are
 classified from the file name. `.heic` images need an extra decoder (`pillow-heif`) to be compared visually.
 
 ## Output

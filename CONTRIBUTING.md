@@ -20,7 +20,7 @@ pytest
 
 ## Ideas for first contributions
 
-- Text extraction for `.odt`, `.mobi` and `.rtf`.
+- Text extraction for `.mobi` and `.rtf`.
 - Optional `pillow-heif` support for `.heic` comparison.
 - Trash/recycle-bin instead of permanent delete in interactive mode.
 - English keywords for topic detection.
