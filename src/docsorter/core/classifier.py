@@ -117,18 +117,67 @@ FILENAME_AUTHOR_PATTERNS = [
 ]
 
 TOPIC_KEYWORDS = {
-    "Programación": ["python", "java", "javascript", "código", "programar", "software", "algorithm", "data structure", "api", "framework", "código", "función", "variable"],
-    "Ciencia": ["física", "química", "biología", "astronomía", "matemáticas", "cálculo", "álgebra", "teorema", "hypothesis", "experiment"],
-    "Historia": ["historia", "guerra", "siglo", "revolución", "imperio", "civilización", "ancient", "medieval", "dynasty"],
-    "Filosofía": ["filosofía", "ética", "moral", "existencia", "platón", "kant", "nietzsche", "ontología", "epistemología"],
-    "Literatura": ["novela", "cuento", "poema", "poesía", "narrador", "personaje", "ficción", "prosa"],
-    "Economía": ["economía", "mercado", "finanzas", "inversión", "capitalismo", "pib", "inflación", "moneda"],
-    "Medicina": ["medicina", "enfermedad", "tratamiento", "diagnóstico", "síntoma", "farmacología", "anatomía", "patología"],
-    "Derecho": ["ley", "derecho", "contrato", "constitución", "jurídico", "tribunal", "código civil", "legislación"],
-    "Arte": ["arte", "pintura", "escultura", "diseño", "arquitectura", "música", "cine", "fotografía"],
-    "Religión": ["dios", "biblia", "corán", "budismo", "religión", "fe", "oración", "espiritual"],
-    "Tecnología": ["tecnología", "inteligencia artificial", "machine learning", "blockchain", "ciberseguridad", "red neuronal"],
-    "Negocios": ["negocio", "empresa", "gestión", "liderazgo", "marketing", "estrategia", "startup", "emprendimiento"],
+    "Programación": [
+        "python", "java", "javascript", "código", "programar", "software", "algorithm",
+        "data structure", "api", "framework", "código", "función", "variable",
+        "programming", "source code", "function definition", "version control",
+    ],
+    "Ciencia": [
+        "física", "química", "biología", "astronomía", "matemáticas", "cálculo",
+        "álgebra", "teorema", "hypothesis", "experiment",
+        "physics", "chemistry", "biology", "astronomy", "mathematics", "calculus",
+        "algebra", "theorem",
+    ],
+    "Historia": [
+        "historia", "guerra", "siglo", "revolución", "imperio", "civilización",
+        "ancient", "medieval", "dynasty",
+        "history", "empire", "revolution", "civilization", "century",
+    ],
+    "Filosofía": [
+        "filosofía", "ética", "moral", "existencia", "platón", "kant", "nietzsche",
+        "ontología", "epistemología",
+        "philosophy", "ethics", "ontology", "epistemology", "existentialism",
+    ],
+    "Literatura": [
+        "novela", "cuento", "poema", "poesía", "narrador", "personaje", "ficción",
+        "prosa",
+        "narrator", "poetry", "short story", "literary fiction",
+    ],
+    "Economía": [
+        "economía", "mercado", "finanzas", "inversión", "capitalismo", "pib",
+        "inflación", "moneda",
+        "economics", "finance", "investment", "inflation", "currency",
+        "gross domestic product",
+    ],
+    "Medicina": [
+        "medicina", "enfermedad", "tratamiento", "diagnóstico", "síntoma",
+        "farmacología", "anatomía", "patología",
+        "anatomy", "pharmacology", "diagnosis", "symptoms", "disease",
+    ],
+    "Derecho": [
+        "ley", "derecho", "contrato", "constitución", "jurídico", "tribunal",
+        "código civil", "legislación",
+        "legislation", "court ruling", "constitution", "legal contract",
+    ],
+    "Arte": [
+        "arte", "pintura", "escultura", "diseño", "arquitectura", "música", "cine",
+        "fotografía",
+        "painting", "sculpture", "photography", "architecture", "graphic design",
+    ],
+    "Religión": [
+        "dios", "biblia", "corán", "budismo", "religión", "fe", "oración", "espiritual",
+        "prayer", "worship", "bible", "scripture", "buddhism",
+    ],
+    "Tecnología": [
+        "tecnología", "inteligencia artificial", "machine learning", "blockchain",
+        "ciberseguridad", "red neuronal",
+        "artificial intelligence", "neural network", "technology", "cybersecurity",
+    ],
+    "Negocios": [
+        "negocio", "empresa", "gestión", "liderazgo", "marketing", "estrategia",
+        "startup", "emprendimiento",
+        "leadership", "management", "business plan", "entrepreneurship",
+    ],
 }
 
 
